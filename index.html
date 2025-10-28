@@ -1,0 +1,2466 @@
+<!doctype html>
+<html lang="ms">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penanda Wacana - Bahasa Melayu Lanjutan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; 
+      background: #ffffff; 
+      min-height: 100%;
+      color: #1e293b; 
+      box-sizing: border-box;
+    }
+    html, body { height: 100%; }
+    .title { font-size: clamp(4rem, 6vw + 1rem, 8rem); line-height: 1.1; font-weight: 800; }
+    .btn { border-radius: 12px; font-weight: 600; padding: 1rem 2rem; transition: all .2s ease; cursor: pointer; border: none; font-size: 1.25rem; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #059669; color: #fff; }
+    .btn-primary:hover { background: #047857; }
+    .btn-secondary { background: #db2777; color: #fff; }
+    .btn-secondary:hover { background: #be185d; }
+    .btn-ghost { background: #f1f5f9; color: #0b0f19; }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .card { background: #ffffff; border-radius: 0; padding: 3rem; box-shadow: none; margin-bottom: 2rem; }
+    .progress-bar { height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #10b981; transition: width 0.3s ease; }
+    .error-text { background: #fef2f2; border: 2px solid #fca5a5; color: #dc2626; padding: 0.75rem 1rem; border-radius: 8px; cursor: pointer; font-size: 1.125rem; }
+    .error-text:hover { background: #fee2e2; }
+    .correct-highlight { background: #dcfce7 !important; border-color: #16a34a !important; }
+    .wrong-highlight { background: #fef2f2 !important; border-color: #dc2626 !important; }
+    .answer-hidden { opacity: 0; transform: translateY(-10px); transition: all 0.3s ease; }
+    .answer-shown { opacity: 1; transform: translateY(0); }
+    .timer { font-family: 'Courier New', monospace; font-size: 2rem; font-weight: bold; }
+    .category-tag { display: inline-block; padding: 0.5rem 1rem; border-radius: 25px; font-size: 1rem; font-weight: 600; margin: 0.375rem; }
+    .tag-urutan { background: #dbeafe; color: #1e40af; }
+    .tag-sebab { background: #dcfce7; color: #166534; }
+    .tag-bandingan { background: #fef3c7; color: #92400e; }
+    .tag-penekanan { background: #fce7f3; color: #be185d; }
+    .tag-kesimpulan { background: #f3e8ff; color: #7c3aed; }
+    .draggable { cursor: move; user-select: none; transition: all 0.2s ease; }
+    .draggable:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .dragging { opacity: 0.5; transform: rotate(5deg); }
+    .drop-zone { min-height: 80px; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1rem; transition: all 0.2s ease; }
+    .drop-zone.drag-over { border-color: #059669; background: #f0fdf4; transform: scale(1.02); }
+    .sentence-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin: 0.75rem 0; min-height: 70px; font-size: 1.125rem; }
+    .fill-blank { background: #fef3c7; border: 2px dashed #f59e0b; padding: 0.75rem 1.5rem; border-radius: 8px; min-width: 150px; display: inline-block; text-align: center; cursor: pointer; font-size: 1.125rem; }
+    .fill-blank:hover { background: #fcd34d; }
+    .fill-blank.filled { background: #dcfce7; border-color: #16a34a; }
+    .marker-item { background: #e0f2fe; border: 2px solid #0284c7; border-radius: 8px; padding: 1rem; margin: 0.375rem; display: inline-flex; align-items: center; font-size: 1.125rem; }
+    .remove-btn { background: #ef4444; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; margin-left: 10px; cursor: pointer; font-size: 14px; }
+    .remove-btn:hover { background: #dc2626; }
+    @keyframes fade-in { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fade-in 0.6s ease-out forwards; }
+    .slide-content { background: #ffffff; border-radius: 0; padding: 3rem; box-shadow: none; width: 100%; max-width: none; min-height: calc(100vh - 200px); font-size: 1.125rem; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="min-h-full flex flex-col"><!-- Progress Bar -->
+  <div class="w-full px-6 sm:px-10 lg:px-16 pt-4">
+   <div class="progress-bar">
+    <div id="progress-fill" class="progress-fill" style="width: 8%"></div>
+   </div>
+  </div>
+  <main id="slide-container" class="w-full flex-grow flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-8"><!-- Slides will be rendered here -->
+  </main>
+  <div class="w-full px-6 sm:px-10 lg:px-16 mx-auto py-4">
+   <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2"><button id="prevBtn" class="btn btn-ghost">← Sebelumnya</button> <button id="nextBtn" class="btn btn-primary">Seterusnya →</button>
+    </div>
+    <div class="mt-3 text-center text-sm text-gray-600 opacity-80">
+     Gunakan kekunci <strong>← →</strong> untuk navigasi dan <strong>'f'</strong> untuk skrin penuh
+    </div>
+   </div>
+   <div class="mt-4 text-center">
+    <div id="slide-counter" class="text-lg font-bold text-gray-800 bg-gray-100 px-4 py-2 rounded-full inline-block">
+     Slaid 1 / 11
+    </div>
+   </div>
+  </div>
+  <script>
+    const slides = [
+      {
+        type: 'title',
+        content: {
+          title: 'Penanda Wacana',
+          subtitle: 'Bahasa Melayu Lanjutan',
+          description: 'Menguasai penggunaan penanda wacana untuk penulisan dan pertuturan yang berkesan',
+          duration: '60 minit',
+          level: 'Advanced'
+        }
+      },
+      {
+        type: 'do-now',
+        content: {
+          title: 'Do Now: Teka Kata Hilang',
+          instruction: 'Pilih penanda wacana yang sesuai dalam masa 2 minit. Klik "Tunjuk Jawapan" selepas cuba.',
+          timeLimit: 120, // 2 minutes in seconds
+          questions: [
+            {
+              text: 'Cuaca hari ini panas. _______, ramai orang pergi ke pantai.',
+              answer: 'Oleh itu',
+              options: ['Oleh itu', 'Sebaliknya', 'Malah', 'Walau bagaimanapun']
+            },
+            {
+              text: 'Ahmad rajin belajar. _______, dia selalu lewat ke sekolah.',
+              answer: 'Walau bagaimanapun',
+              options: ['Oleh itu', 'Sebaliknya', 'Malah', 'Walau bagaimanapun']
+            },
+            {
+              text: '_______, kita perlu sediakan bahan. _______, kita mula memasak.',
+              answer: 'Pertama sekali, Kemudian',
+              options: ['Pertama sekali, Kemudian', 'Malah, Oleh itu', 'Sebaliknya, Akhirnya', 'Walau bagaimanapun, Selain itu']
+            }
+          ]
+        }
+      },
+      {
+        type: 'sorting-exercise',
+        content: {
+          title: 'Latihan 1: Susun & Kategorikan',
+          instruction: 'Susun ayat mengikut urutan logik dengan drag & drop',
+          sentences: [
+            { text: 'Kesimpulannya, teknologi memudahkan hidup kita', order: 5, category: 'kesimpulan' },
+            { text: 'Sebaliknya, sesetengah orang bimbang dengan kesan negatif', order: 3, category: 'bandingan' },
+            { text: 'Pertama sekali, teknologi membantu komunikasi', order: 1, category: 'urutan' },
+            { text: 'Selain itu, teknologi meningkatkan produktiviti', order: 2, category: 'urutan' },
+            { text: 'Walau bagaimanapun, kita perlu bijak menggunakannya', order: 4, category: 'bandingan' }
+          ]
+        }
+      },
+      {
+        type: 'objectives',
+        content: {
+          title: 'Objektif Pembelajaran',
+          objectives: [
+            'Mengenal pasti 5 kategori utama penanda wacana dalam Bahasa Melayu',
+            'Menggunakan penanda wacana dengan tepat dalam konteks yang berbeza',
+            'Menganalisis penggunaan penanda wacana dalam teks formal dan tidak formal',
+            'Memperbaiki kesalahan penggunaan penanda wacana dalam penulisan',
+            'Mencipta teks berstruktur menggunakan penanda wacana yang sesuai'
+          ]
+        }
+      },
+      {
+        type: 'theory',
+        content: {
+          title: 'Penanda Wacana: Definisi & Kepentingan',
+          definition: 'Penanda wacana ialah perkataan atau frasa yang menghubungkan idea, ayat, atau perenggan untuk mewujudkan kesinambungan dan kelogikan dalam teks.',
+          importance: [
+            'Membantu pembaca memahami hubungan antara idea',
+            'Mewujudkan aliran yang lancar dalam penulisan',
+            'Menunjukkan struktur logik hujah atau penerangan',
+            'Meningkatkan kejelasan komunikasi',
+            'Ciri penulisan akademik dan formal yang baik'
+          ],
+          examples: {
+            without: 'Saya suka membaca. Saya tidak suka menonton TV. Saya lebih suka aktiviti luar.',
+            with: 'Saya suka membaca. Sebaliknya, saya tidak suka menonton TV. Malah, saya lebih suka aktiviti luar.'
+          }
+        }
+      },
+      {
+        type: 'categories',
+        content: {
+          title: '5 Kategori Penanda Wacana',
+          categories: [
+            {
+              name: 'Penanda Urutan',
+              description: 'Menunjukkan susunan atau turutan idea',
+              examples: ['pertama sekali', 'kedua', 'seterusnya', 'kemudian', 'akhir sekali', 'sebelum ini', 'selepas itu'],
+              usage: 'Digunakan dalam penerangan proses, langkah-langkah, atau kronologi peristiwa',
+              sample: 'Pertama sekali, panaskan minyak. Kemudian, masukkan bawang. Akhir sekali, tambah garam.'
+            },
+            {
+              name: 'Penanda Sebab-Akibat',
+              description: 'Menunjukkan hubungan punca dan kesan',
+              examples: ['oleh itu', 'oleh sebab itu', 'akibatnya', 'disebabkan', 'kerana', 'justeru', 'maka'],
+              usage: 'Digunakan untuk menjelaskan mengapa sesuatu berlaku atau apa kesannya',
+              sample: 'Hujan turun lebat semalam. Oleh itu, banjir kilat berlaku di beberapa kawasan.'
+            },
+            {
+              name: 'Penanda Perbandingan',
+              description: 'Menunjukkan persamaan, perbezaan atau pertentangan',
+              examples: ['sebaliknya', 'berbeza dengan', 'sama seperti', 'walau bagaimanapun', 'namun', 'tetapi', 'manakala'],
+              usage: 'Digunakan untuk membandingkan dua atau lebih perkara',
+              sample: 'Ali suka matematik. Sebaliknya, adiknya lebih gemar seni.'
+            },
+            {
+              name: 'Penanda Penekanan',
+              description: 'Menambah atau menekankan maklumat',
+              examples: ['malah', 'bahkan', 'apatah lagi', 'tambahan pula', 'selain itu', 'di samping itu', 'lebih-lebih lagi'],
+              usage: 'Digunakan untuk menguatkan hujah atau menambah maklumat sokongan',
+              sample: 'Dia pandai dalam sains. Malah, dia juga cemerlang dalam matematik.'
+            },
+            {
+              name: 'Penanda Kesimpulan',
+              description: 'Merumuskan atau menyimpulkan idea',
+              examples: ['kesimpulannya', 'ringkasnya', 'pendek kata', 'akhir kata', 'secara keseluruhannya', 'dalam erti kata lain'],
+              usage: 'Digunakan untuk menutup hujah atau memberikan rumusan',
+              sample: 'Teknologi membawa banyak faedah. Kesimpulannya, kita perlu menggunakannya dengan bijak.'
+            }
+          ]
+        }
+      },
+      {
+        type: 'interactive-exercise',
+        content: {
+          title: 'Latihan 1: Kategorikan Penanda Wacana',
+          instruction: 'Seret penanda wacana ke kategori yang betul',
+          markers: [
+            { text: 'pertama sekali', category: 'urutan' },
+            { text: 'oleh itu', category: 'sebab' },
+            { text: 'sebaliknya', category: 'bandingan' },
+            { text: 'malah', category: 'penekanan' },
+            { text: 'kesimpulannya', category: 'kesimpulan' },
+            { text: 'kemudian', category: 'urutan' },
+            { text: 'akibatnya', category: 'sebab' },
+            { text: 'walau bagaimanapun', category: 'bandingan' },
+            { text: 'selain itu', category: 'penekanan' },
+            { text: 'ringkasnya', category: 'kesimpulan' },
+            { text: 'seterusnya', category: 'urutan' },
+            { text: 'justeru', category: 'sebab' }
+          ]
+        }
+      },
+
+
+      {
+        type: 'text-analysis',
+        content: {
+          title: 'Latihan 4: Analisis Teks',
+          instruction: 'Baca petikan berita dan kenal pasti semua penanda wacana. Kategorikan mengikut jenis.',
+          article: {
+            title: 'Peningkatan Penggunaan Teknologi dalam Pendidikan',
+            content: `Sistem pendidikan Malaysia mengalami transformasi besar-besaran sejak pandemik COVID-19. Pertama sekali, sekolah-sekolah terpaksa beralih kepada pembelajaran dalam talian. Akibatnya, guru dan pelajar perlu mempelajari teknologi baru dengan pantas.
+
+Walau bagaimanapun, perubahan ini membawa kesan positif yang tidak dijangka. Selain itu, pelajar menjadi lebih mahir menggunakan pelbagai platform digital. Malah, mereka dapat mengakses sumber pembelajaran yang lebih luas berbanding sebelum ini.
+
+Sebaliknya, terdapat juga cabaran yang perlu diatasi. Pertama, tidak semua pelajar mempunyai akses kepada internet yang stabil. Kedua, sesetengah keluarga tidak mampu membeli peralatan teknologi yang diperlukan. Justeru, kerajaan telah melancarkan pelbagai inisiatif untuk membantu golongan yang memerlukan.
+
+Kesimpulannya, integrasi teknologi dalam pendidikan adalah satu keperluan masa kini. Pendek kata, kita perlu terus beradaptasi dengan perubahan ini untuk memastikan kualiti pendidikan tidak terjejas.`
+          },
+          expectedMarkers: [
+            { text: 'Pertama sekali', category: 'urutan', line: 1 },
+            { text: 'Akibatnya', category: 'sebab', line: 1 },
+            { text: 'Walau bagaimanapun', category: 'bandingan', line: 2 },
+            { text: 'Selain itu', category: 'penekanan', line: 2 },
+            { text: 'Malah', category: 'penekanan', line: 2 },
+            { text: 'Sebaliknya', category: 'bandingan', line: 3 },
+            { text: 'Pertama', category: 'urutan', line: 3 },
+            { text: 'Kedua', category: 'urutan', line: 3 },
+            { text: 'Justeru', category: 'sebab', line: 3 },
+            { text: 'Kesimpulannya', category: 'kesimpulan', line: 4 },
+            { text: 'Pendek kata', category: 'kesimpulan', line: 4 }
+          ]
+        }
+      },
+      {
+        type: 'creative-writing',
+        content: {
+          title: 'Latihan 5: Penulisan Kreatif',
+          instruction: 'Tulis karangan pendek (150-200 perkataan) menggunakan sekurang-kurangnya 8 penanda wacana dari kategori berbeza.',
+          topics: [
+            {
+              title: 'Kesan Media Sosial kepada Remaja',
+              guidelines: [
+                'Gunakan penanda urutan untuk struktur hujah',
+                'Gunakan penanda sebab-akibat untuk menjelaskan kesan',
+                'Gunakan penanda perbandingan untuk kebaikan vs keburukan',
+                'Gunakan penanda penekanan untuk memperkuat hujah',
+                'Akhiri dengan penanda kesimpulan'
+              ]
+            },
+            {
+              title: 'Langkah Mengatasi Pencemaran Alam Sekitar',
+              guidelines: [
+                'Mulakan dengan penanda urutan untuk langkah-langkah',
+                'Gunakan penanda sebab-akibat untuk justifikasi',
+                'Gunakan penanda penekanan untuk kepentingan',
+                'Gunakan penanda perbandingan jika perlu',
+                'Rumuskan dengan penanda kesimpulan'
+              ]
+            }
+          ],
+          requiredMarkers: {
+            urutan: 2,
+            sebab: 2,
+            bandingan: 1,
+            penekanan: 2,
+            kesimpulan: 1
+          }
+        }
+      },
+      {
+        type: 'assessment',
+        content: {
+          title: 'Penilaian Akhir',
+          instruction: 'Jawab semua soalan untuk menguji pemahaman anda tentang penanda wacana',
+          questions: [
+            {
+              type: 'multiple-choice',
+              question: 'Penanda wacana yang manakah sesuai untuk melengkapkan ayat: "Saya suka durian. _____, adik saya tidak tahan dengan baunya."',
+              options: ['Oleh itu', 'Sebaliknya', 'Malah', 'Kemudian'],
+              correct: 1,
+              explanation: '"Sebaliknya" menunjukkan perbezaan atau pertentangan antara dua keadaan.'
+            },
+            {
+              type: 'multiple-choice',
+              question: 'Kategori penanda wacana bagi "justeru" ialah:',
+              options: ['Penanda urutan', 'Penanda sebab-akibat', 'Penanda perbandingan', 'Penanda kesimpulan'],
+              correct: 1,
+              explanation: '"Justeru" menunjukkan akibat atau kesimpulan daripada sebab yang dinyatakan sebelumnya.'
+            },
+            {
+              type: 'error-identification',
+              question: 'Kenal pasti kesilapan dalam ayat: "Ahmad rajin belajar. Malah, dia selalu gagal dalam peperiksaan."',
+              error: 'Malah',
+              correction: 'Walau bagaimanapun',
+              explanation: '"Malah" digunakan untuk menambah maklumat positif, tetapi di sini menunjukkan pertentangan.'
+            }
+          ]
+        }
+      },
+      {
+        type: 'completion',
+        content: {
+          title: 'Tahniah! Anda Telah Menguasai Penanda Wacana',
+          summary: 'Anda telah berjaya mempelajari 5 kategori penanda wacana dan cara penggunaannya yang betul.',
+          achievements: [
+            '✅ Mengenal pasti 5 kategori penanda wacana',
+            '✅ Menggunakan penanda wacana dalam konteks yang sesuai',
+            '✅ Menganalisis penggunaan penanda wacana dalam teks',
+            '✅ Membetulkan kesilapan penggunaan penanda wacana',
+            '✅ Menulis teks berstruktur dengan penanda wacana'
+          ],
+          nextSteps: [
+            '📝 Amalkan penggunaan penanda wacana dalam penulisan harian',
+            '📖 Baca artikel dan kenal pasti penanda wacana yang digunakan',
+            '🗣️ Gunakan penanda wacana dalam pertuturan formal',
+            '✍️ Tulis karangan menggunakan pelbagai penanda wacana',
+            '🎯 Teruskan berlatih untuk menguasai penggunaan yang lebih kompleks'
+          ]
+        }
+      }
+    ];
+
+    let currentSlide = 0;
+    let doNowTimer = null;
+    let doNowTimeLeft = 0;
+    let userAnswers = {};
+    let draggedElement = null;
+    let userProgress = {
+      currentSlide: 0,
+      completedSlides: [],
+      answers: {},
+      essays: {},
+      analysisResults: {},
+      lastAccessed: new Date().toISOString()
+    };
+
+    // Drag and Drop Variables
+    let categorizedMarkers = {
+      urutan: [],
+      sebab: [],
+      bandingan: [],
+      penekanan: [],
+      kesimpulan: []
+    };
+
+    function init() {
+      loadUserProgress();
+      renderSlide();
+      updateNavigation();
+      setupEventListeners();
+      showProgressSummary();
+    }
+
+    function saveUserProgress() {
+      userProgress.currentSlide = currentSlide;
+      userProgress.lastAccessed = new Date().toISOString();
+      
+      // Mark current slide as completed if it's an exercise slide
+      const slideType = slides[currentSlide].type;
+      if (['do-now', 'sorting-exercise', 'interactive-exercise', 'text-analysis', 'creative-writing', 'assessment'].includes(slideType)) {
+        if (!userProgress.completedSlides.includes(currentSlide)) {
+          userProgress.completedSlides.push(currentSlide);
+        }
+      }
+      
+      // Save to localStorage
+      try {
+        localStorage.setItem('penandaWacanaProgress', JSON.stringify(userProgress));
+      } catch (error) {
+        console.log('Cannot save to localStorage:', error);
+      }
+    }
+
+    function loadUserProgress() {
+      try {
+        const saved = localStorage.getItem('penandaWacanaProgress');
+        if (saved) {
+          const loadedProgress = JSON.parse(saved);
+          userProgress = { ...userProgress, ...loadedProgress };
+          
+          // Restore current slide if within valid range
+          if (userProgress.currentSlide >= 0 && userProgress.currentSlide < slides.length) {
+            currentSlide = userProgress.currentSlide;
+          }
+          
+          // Restore answers
+          userAnswers = userProgress.answers || {};
+          assessmentAnswers = userProgress.answers || {};
+        }
+      } catch (error) {
+        console.log('Cannot load from localStorage:', error);
+      }
+    }
+
+    function showProgressSummary() {
+      if (userProgress.completedSlides.length > 0) {
+        const completedCount = userProgress.completedSlides.length;
+        const exerciseSlides = slides.filter(slide => 
+          ['do-now', 'sorting-exercise', 'interactive-exercise', 'text-analysis', 'creative-writing', 'assessment'].includes(slide.type)
+        ).length;
+        
+        showToast(`Kemajuan disimpan: ${completedCount}/${exerciseSlides} latihan selesai`, 'success');
+      }
+    }
+
+    function renderSlide() {
+      const container = document.getElementById('slide-container');
+      const slide = slides[currentSlide];
+      
+      container.innerHTML = '';
+      container.className = 'w-full flex-grow flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-8 animate-fade-in';
+
+      const slideDiv = document.createElement('div');
+      slideDiv.className = 'slide-content w-full';
+
+      switch(slide.type) {
+        case 'title':
+          slideDiv.innerHTML = renderTitleSlide(slide.content);
+          break;
+        case 'do-now':
+          slideDiv.innerHTML = renderDoNowSlide(slide.content);
+          break;
+        case 'objectives':
+          slideDiv.innerHTML = renderObjectivesSlide(slide.content);
+          break;
+        case 'theory':
+          slideDiv.innerHTML = renderTheorySlide(slide.content);
+          break;
+        case 'categories':
+          slideDiv.innerHTML = renderCategoriesSlide(slide.content);
+          break;
+        case 'sorting-exercise':
+          slideDiv.innerHTML = renderSortingExerciseSlide(slide.content);
+          break;
+
+        case 'interactive-exercise':
+          slideDiv.innerHTML = renderInteractiveExerciseSlide(slide.content);
+          break;
+
+        case 'error-correction':
+          slideDiv.innerHTML = renderErrorCorrectionSlide(slide.content);
+          break;
+        case 'text-analysis':
+          slideDiv.innerHTML = renderTextAnalysisSlide(slide.content);
+          break;
+        case 'creative-writing':
+          slideDiv.innerHTML = renderCreativeWritingSlide(slide.content);
+          break;
+        case 'assessment':
+          slideDiv.innerHTML = renderAssessmentSlide(slide.content);
+          break;
+        case 'completion':
+          slideDiv.innerHTML = renderCompletionSlide(slide.content);
+          break;
+      }
+
+      container.appendChild(slideDiv);
+      updateProgress();
+      
+      // Setup drag and drop for interactive exercise
+      if (slide.type === 'interactive-exercise') {
+        setTimeout(() => {
+          setupDragAndDrop();
+          resetCategorization();
+        }, 100);
+      }
+      
+      // Setup drag and drop for sorting exercise
+      if (slide.type === 'sorting-exercise') {
+        setTimeout(() => {
+          setupSortingDragAndDrop();
+        }, 100);
+      }
+    }
+
+    function renderTitleSlide(content) {
+      return `
+        <div class="text-center text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-2 mb-4 inline-block">
+            <p class="text-xs font-semibold text-blue-800">🎯 Level: ${content.level} | ⏱️ Durasi: ${content.duration}</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-6 text-left max-w-4xl mx-auto">
+            <p class="text-xs font-semibold text-green-800 mb-2">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h1 class="title mb-4">${content.title}</h1>
+          <h2 class="text-5xl font-bold mb-10 opacity-90">${content.subtitle}</h2>
+          <p class="text-3xl max-w-4xl mx-auto mb-10 opacity-80">${content.description}</p>
+          <div class="mt-8">
+            <div class="w-32 h-32 mx-auto bg-blue-100 rounded-full flex items-center justify-center text-6xl">
+              📝
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDoNowSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Menguji pengetahuan sedia ada tentang penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-8 text-center">${content.title}</h2>
+          <div class="card bg-white text-gray-800 mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <p class="text-lg">${content.instruction}</p>
+              <div class="timer bg-red-100 text-red-800 px-4 py-2 rounded-lg">
+                <span id="timer-display">02:00</span>
+              </div>
+            </div>
+            <button id="start-timer" class="btn btn-primary mb-4" onclick="startDoNowTimer(${content.timeLimit})">
+              Mula Timer
+            </button>
+          </div>
+
+          <div class="card bg-white text-gray-800 mb-6">
+            <div class="space-y-4">
+              ${content.questions.map((q, qIndex) => `
+                <div class="sentence-box">
+                  <p class="text-lg mb-3">${q.text}</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${q.options.map(option => `
+                      <button class="btn btn-ghost text-sm" onclick="selectFillAnswer(0, ${qIndex}, '${option}')">
+                        ${option}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div id="fill-result-0-${qIndex}" class="mt-2"></div>
+                </div>
+              `).join('')}
+            </div>
+            
+            <div class="mt-4">
+              <button class="btn btn-secondary answer-btn" onclick="showDoNowAnswers()" id="show-answer-0">
+                Tunjuk Jawapan
+              </button>
+              <div id="answers-0" class="answer-hidden mt-4"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSortingExerciseSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Mengaplikasikan urutan logik dalam penulisan</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-2xl mb-6">${content.instruction}</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-bold mb-3">Ayat untuk disusun:</h4>
+                <div id="sentences-to-sort" class="space-y-2">
+                  ${content.sentences.map((sentence, index) => `
+                    <div class="sentence-box draggable cursor-move" draggable="true" data-order="${sentence.order}" data-category="${sentence.category}" id="sentence-${index}">
+                      ${sentence.text}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <h4 class="font-bold mb-3">Susunan yang betul:</h4>
+                <div id="sorted-sentences" class="space-y-2">
+                  ${[1,2,3,4,5].map(order => `
+                    <div class="drop-zone min-h-16 border-2 border-dashed border-gray-300 rounded p-2 flex items-center" data-order="${order}">
+                      <span class="text-gray-500">${order}. Letakkan ayat di sini</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4" onclick="checkSortingExercise()">Semak Susunan</button>
+            <div id="sorting-result" class="mt-4"></div>
+          </div>
+        </div>
+      `;
+    }
+
+
+
+    function showErrorCorrection(sectionIndex, passageIndex, wrongWord, correctWord, explanation) {
+      const feedbackDiv = document.getElementById(`error-feedback-${sectionIndex}-${passageIndex}`);
+      
+      feedbackDiv.innerHTML = `
+        <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+          <h5 class="font-bold text-red-800 mb-2">Kesilapan Ditemui!</h5>
+          <p class="mb-2"><strong>Salah:</strong> <span class="text-red-600">${wrongWord}</span></p>
+          <p class="mb-2"><strong>Betul:</strong> <span class="text-green-600">${correctWord}</span></p>
+          <p class="text-sm"><strong>Penjelasan:</strong> ${explanation}</p>
+        </div>
+      `;
+    }
+
+    function renderObjectivesSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Memahami matlamat pembelajaran hari ini</p>
+          </div>
+          <h2 class="text-4xl font-bold mb-6 text-center">${content.title}</h2>
+          <div class="space-y-3">
+            ${content.objectives.map((objective, index) => `
+              <div class="bg-white border border-gray-200 rounded-lg p-4 flex items-center">
+                <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4">
+                  ${index + 1}
+                </div>
+                <p class="text-lg">${objective}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTheorySlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Memahami konsep asas penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600">Definisi</h3>
+            <p class="text-2xl leading-relaxed">${content.definition}</p>
+          </div>
+
+          <div class="card bg-white text-gray-800 mb-6">
+            <h3 class="text-2xl font-bold mb-4 text-green-600">Kepentingan</h3>
+            <ul class="space-y-2">
+              ${content.importance.map(point => `
+                <li class="flex items-start">
+                  <span class="text-green-600 mr-2">•</span>
+                  <span class="text-2xl">${point}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="card bg-red-50 text-gray-800 border-red-200">
+              <h4 class="text-xl font-bold mb-3 text-red-600">❌ Tanpa Penanda Wacana</h4>
+              <p class="text-2xl">"${content.examples.without}"</p>
+            </div>
+            <div class="card bg-green-50 text-gray-800 border-green-200">
+              <h4 class="text-xl font-bold mb-3 text-green-600">✅ Dengan Penanda Wacana</h4>
+              <p class="text-2xl">"${content.examples.with}"</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategoriesSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Mengenal pasti kategori-kategori penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="space-y-6">
+            ${content.categories.map((category, index) => `
+              <div class="card bg-white text-gray-800">
+                <div class="flex items-start mb-4">
+                  <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center text-xl font-bold mr-4">
+                    ${index + 1}
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="text-2xl font-bold mb-2 text-purple-600">${category.name}</h3>
+                    <p class="text-2xl mb-4">${category.description}</p>
+                  </div>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                  <h4 class="font-bold mb-2">Contoh penanda:</h4>
+                  <div class="flex flex-wrap gap-2">
+                    ${category.examples.map(example => `
+                      <span class="category-tag tag-${['urutan', 'sebab', 'bandingan', 'penekanan', 'kesimpulan'][index]}">${example}</span>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                  <h4 class="font-bold mb-2 text-blue-600">Kegunaan:</h4>
+                  <p>${category.usage}</p>
+                </div>
+                
+                <div class="bg-green-50 p-4 rounded-lg">
+                  <h4 class="font-bold mb-2 text-green-600">Contoh ayat:</h4>
+                  <p class="italic">"${category.sample}"</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInteractiveExerciseSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Mengaplikasikan pengetahuan kategori penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-2xl mb-6">${content.instruction}</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 class="text-xl font-bold mb-4">Penanda Wacana:</h3>
+                <div id="markers-pool" class="space-y-2">
+                  ${content.markers.map((marker, index) => `
+                    <div class="sentence-box draggable cursor-move" draggable="true" data-category="${marker.category}" id="marker-${index}">
+                      ${marker.text}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-bold mb-4">Kategori:</h3>
+                <div class="space-y-4">
+                  ${['urutan', 'sebab', 'bandingan', 'penekanan', 'kesimpulan'].map(category => `
+                    <div class="drop-zone" data-category="${category}">
+                      <h4 class="font-bold mb-2 capitalize">${category === 'urutan' ? 'Penanda Urutan' : 
+                        category === 'sebab' ? 'Penanda Sebab-Akibat' :
+                        category === 'bandingan' ? 'Penanda Perbandingan' :
+                        category === 'penekanan' ? 'Penanda Penekanan' : 'Penanda Kesimpulan'}</h4>
+                      <div class="min-h-16 border-2 border-dashed border-gray-300 rounded p-2" id="category-${category}">
+                        <span class="text-gray-500 text-sm">Seret penanda ke sini</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex gap-4 mt-6">
+              <button class="btn btn-primary" onclick="checkCategorization()">Semak Jawapan</button>
+              <button class="btn btn-ghost" onclick="resetCategorization()">Set Semula</button>
+            </div>
+            <div id="categorization-result" class="mt-4"></div>
+          </div>
+        </div>
+      `;
+    }
+
+
+
+    function renderErrorCorrectionSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Mengenal pasti dan membetulkan kesilapan penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-2xl mb-8">${content.instruction}</p>
+            
+            <div class="space-y-8">
+              ${content.passages.map((passage, pIndex) => `
+                <div class="bg-gray-50 p-6 rounded-lg">
+                  <h3 class="text-2xl font-bold mb-4 text-red-600">${passage.title}</h3>
+                  <div class="text-lg leading-relaxed mb-6" id="error-passage-${pIndex}">
+                    ${passage.text.split(' ').map(word => {
+                      const error = passage.errors.find(e => e.position === word.replace(/[.,]/g, ''));
+                      if (error) {
+                        return `<span class="error-text" onclick="showErrorCorrection(${pIndex}, '${error.position}', '${error.correct}', '${error.explanation}')">${word}</span>`;
+                      }
+                      return word;
+                    }).join(' ')}
+                  </div>
+                  
+                  <div id="error-corrections-${pIndex}" class="space-y-2"></div>
+                  
+                  <button class="btn btn-secondary mt-4" onclick="showAllCorrections(${pIndex})">
+                    Tunjuk Semua Pembetulan
+                  </button>
+                  <div id="all-corrections-${pIndex}" class="answer-hidden mt-4"></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTextAnalysisSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Menganalisis penggunaan penanda wacana dalam teks sebenar</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-2xl mb-8">${content.instruction}</p>
+            
+            <div class="bg-gray-50 p-6 rounded-lg mb-6">
+              <h3 class="text-2xl font-bold mb-4 text-blue-600">${content.article.title}</h3>
+              <div class="text-lg leading-relaxed" id="analysis-text">
+                ${content.article.content.split(' ').map((word, index) => {
+                  const cleanWord = word.replace(/[.,]/g, '');
+                  const marker = content.expectedMarkers.find(m => m.text === cleanWord || word.includes(cleanWord));
+                  if (marker) {
+                    return `<span class="cursor-pointer hover:bg-yellow-200 px-1 rounded" onclick="highlightMarker('${marker.text}', '${marker.category}')" data-marker="${marker.text}">${word}</span>`;
+                  }
+                  return word;
+                }).join(' ')}
+              </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-xl font-bold mb-4">Penanda yang Ditemui:</h4>
+                <div id="found-markers" class="space-y-2 min-h-32 bg-gray-50 p-4 rounded-lg">
+                  <p class="text-gray-500">Klik pada penanda wacana dalam teks untuk menambahkannya ke sini</p>
+                </div>
+              </div>
+              
+              <div>
+                <h4 class="text-xl font-bold mb-4">Kategori:</h4>
+                <div class="space-y-2">
+                  ${['urutan', 'sebab', 'bandingan', 'penekanan', 'kesimpulan'].map(category => `
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                      <h5 class="font-bold capitalize">${category === 'urutan' ? 'Penanda Urutan' : 
+                        category === 'sebab' ? 'Penanda Sebab-Akibat' :
+                        category === 'bandingan' ? 'Penanda Perbandingan' :
+                        category === 'penekanan' ? 'Penanda Penekanan' : 'Penanda Kesimpulan'}</h5>
+                      <div id="category-markers-${category}" class="mt-2 min-h-8">
+                        <span class="text-gray-500 text-sm">Penanda akan muncul di sini</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary mt-6" onclick="checkAnalysis()">Semak Analisis</button>
+            <button class="btn btn-secondary mt-6 ml-4" onclick="showAnalysisAnswers()">Tunjuk Jawapan</button>
+            <div id="analysis-result" class="mt-4"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreativeWritingSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Mengaplikasikan penanda wacana dalam penulisan kreatif</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-4xl font-bold mb-6 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-lg mb-6">${content.instruction}</p>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+              <h4 class="font-bold mb-3 text-yellow-800">📝 Contoh Karangan Rujukan:</h4>
+              <div class="bg-white p-4 rounded border text-sm">
+                <h5 class="font-bold mb-2">Kesan Media Sosial kepada Remaja</h5>
+                <p class="mb-2">Media sosial telah menjadi sebahagian daripada kehidupan remaja masa kini. <span class="bg-blue-100 px-1 rounded">Pertama sekali</span>, platform seperti Instagram dan TikTok membolehkan mereka berkongsi momen harian. <span class="bg-green-100 px-1 rounded">Selain itu</span>, media sosial memudahkan komunikasi dengan rakan-rakan.</p>
+                <p class="mb-2"><span class="bg-yellow-100 px-1 rounded">Walau bagaimanapun</span>, terdapat kesan negatif yang perlu diberi perhatian. <span class="bg-red-100 px-1 rounded">Kerana</span> penggunaan berlebihan, ramai remaja mengalami masalah tidur. <span class="bg-purple-100 px-1 rounded">Malah</span>, sesetengah daripada mereka menjadi terlalu bergantung kepada 'likes' dan komen untuk menilai diri sendiri.</p>
+                <p><span class="bg-indigo-100 px-1 rounded">Justeru</span>, penggunaan media sosial perlu dikawal dengan bijak. <span class="bg-pink-100 px-1 rounded">Kesimpulannya</span>, remaja perlu sedar akan kesan positif dan negatif media sosial untuk kehidupan yang seimbang.</p>
+              </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              ${content.topics.map((topic, index) => `
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200">
+                  <h3 class="text-2xl font-bold mb-4 text-blue-600">${topic.title}</h3>
+                  <h4 class="font-bold mb-2">Panduan:</h4>
+                  <ul class="space-y-1 text-sm">
+                    ${topic.guidelines.map(guideline => `
+                      <li class="flex items-start">
+                        <span class="text-blue-600 mr-2">•</span>
+                        <span>${guideline}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                  <button class="btn btn-primary mt-4 w-full" onclick="selectTopic(${index})">
+                    Pilih Topik Ini
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+            
+            <div id="writing-area" class="hidden">
+              <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                <h4 class="font-bold mb-2">Keperluan Penanda Wacana:</h4>
+                <div class="grid grid-cols-5 gap-4 text-sm">
+                  ${Object.entries(content.requiredMarkers).map(([category, count]) => `
+                    <div class="text-center">
+                      <div class="category-tag tag-${category} block">${category === 'urutan' ? 'Urutan' : 
+                        category === 'sebab' ? 'Sebab-Akibat' :
+                        category === 'bandingan' ? 'Perbandingan' :
+                        category === 'penekanan' ? 'Penekanan' : 'Kesimpulan'}</div>
+                      <div class="font-bold mt-1">${count} penanda</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <textarea id="essay-text" class="w-full h-64 p-4 border border-gray-300 rounded-lg text-lg" placeholder="Tulis karangan anda di sini... (150-200 perkataan)"></textarea>
+              
+              <div class="flex justify-between items-center mt-4">
+                <div id="word-count" class="text-sm text-gray-600">Bilangan perkataan: 0</div>
+                <div class="space-x-2">
+                  <button class="btn btn-secondary" onclick="analyzeEssay()">Analisis Penanda</button>
+                  <button class="btn btn-primary" onclick="submitEssay()">Hantar Karangan</button>
+                </div>
+              </div>
+              
+              <div id="essay-analysis" class="mt-4"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAssessmentSlide(content) {
+      return `
+        <div class="text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Menilai pemahaman keseluruhan tentang penanda wacana</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <h2 class="text-6xl font-bold mb-10 text-center">${content.title}</h2>
+          
+          <div class="card bg-white text-gray-800 mb-6">
+            <p class="text-2xl mb-8">${content.instruction}</p>
+            
+            <div class="space-y-8">
+              ${content.questions.map((question, qIndex) => `
+                <div class="bg-gray-50 p-6 rounded-lg">
+                  <h3 class="text-xl font-bold mb-4">Soalan ${qIndex + 1}</h3>
+                  <p class="text-lg mb-4">${question.question}</p>
+                  
+                  ${question.type === 'multiple-choice' ? `
+                    <div class="space-y-2">
+                      ${question.options.map((option, oIndex) => `
+                        <button class="w-full text-left p-3 border border-gray-300 rounded-lg hover:bg-blue-50 transition-colors" onclick="selectAssessmentAnswer(${qIndex}, ${oIndex}, ${question.correct})">
+                          ${String.fromCharCode(65 + oIndex)}. ${option}
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : question.type === 'fill-blank' ? `
+                    <div class="flex items-center space-x-4">
+                      <span class="text-lg">Jawapan:</span>
+                      <input type="text" id="assessment-input-${qIndex}" class="flex-1 p-3 border border-gray-300 rounded-lg" placeholder="Tulis jawapan anda...">
+                      <button class="btn btn-primary" onclick="checkFillBlankAnswer(${qIndex}, '${question.answer}', ${JSON.stringify(question.alternatives || [])})">Semak</button>
+                    </div>
+                  ` : `
+                    <div class="space-y-4">
+                      <p class="text-lg">Kesilapan: <span class="error-text">${question.error}</span></p>
+                      <div class="flex items-center space-x-4">
+                        <span class="text-lg">Pembetulan:</span>
+                        <input type="text" id="assessment-correction-${qIndex}" class="flex-1 p-3 border border-gray-300 rounded-lg" placeholder="Tulis pembetulan...">
+                        <button class="btn btn-primary" onclick="checkErrorCorrection(${qIndex}, '${question.correction}')">Semak</button>
+                      </div>
+                    </div>
+                  `}
+                  
+                  <div id="assessment-feedback-${qIndex}" class="mt-4"></div>
+                </div>
+              `).join('')}
+            </div>
+            
+            <div class="mt-8 text-center">
+              <button class="btn btn-primary text-lg px-8 py-3" onclick="calculateAssessmentScore()">
+                Kira Markah Akhir
+              </button>
+              <div id="final-score" class="mt-4"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompletionSlide(content) {
+      // Generate progress summary
+      const completedExercises = userProgress.completedSlides.length;
+      const totalExercises = slides.filter(slide => 
+        ['do-now', 'sorting-exercise', 'interactive-exercise', 'text-analysis', 'creative-writing', 'assessment'].includes(slide.type)
+      ).length;
+      const essayCount = Object.keys(userProgress.essays).length;
+      const analysisCount = Object.keys(userProgress.analysisResults).length;
+      
+      return `
+        <div class="text-center text-gray-800">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 inline-block">
+            <p class="text-sm font-semibold text-blue-800">🎯 Objektif: Meraikan pencapaian dan merancang langkah seterusnya</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2 mb-4 text-left max-w-4xl mx-auto">
+            <p class="text-xs font-semibold text-green-800 mb-1">📋 Objektif Pembelajaran:</p>
+            <div class="grid grid-cols-2 gap-1 text-xs text-green-700">
+              <div>• Mengenal pasti 5 kategori penanda wacana</div>
+              <div>• Menggunakan penanda wacana dengan tepat</div>
+              <div>• Menganalisis penggunaan dalam teks</div>
+              <div>• Membetulkan kesilapan penggunaan</div>
+            </div>
+          </div>
+          <div class="text-8xl mb-8">🎉</div>
+          <h2 class="text-4xl font-bold mb-6">${content.title}</h2>
+          
+          <!-- Progress Summary -->
+          <div class="card bg-gradient-to-r from-purple-50 to-blue-50 text-gray-800 mb-6 border border-purple-200">
+            <h3 class="text-2xl font-bold mb-4 text-purple-600">📊 Ringkasan Kemajuan Anda</h3>
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+              <div class="bg-white p-4 rounded-lg">
+                <div class="text-3xl font-bold text-blue-600">${completedExercises}/${totalExercises}</div>
+                <div class="text-sm text-gray-600">Latihan Selesai</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <div class="text-3xl font-bold text-green-600">${essayCount}</div>
+                <div class="text-sm text-gray-600">Karangan Ditulis</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <div class="text-3xl font-bold text-purple-600">${analysisCount}</div>
+                <div class="text-sm text-gray-600">Analisis AI</div>
+              </div>
+            </div>
+            <button class="btn btn-secondary" onclick="showDetailedProgress()">Lihat Kemajuan Terperinci</button>
+            <div id="detailed-progress" class="hidden mt-4"></div>
+          </div>
+          
+          <div class="card bg-white text-gray-800 mb-8">
+            <p class="text-2xl mb-6">${content.summary}</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+              <div>
+                <h3 class="text-2xl font-bold mb-4 text-green-600">Pencapaian Hari Ini:</h3>
+                <div class="space-y-2 text-left">
+                  ${content.achievements.map(achievement => `
+                    <p class="text-lg">${achievement}</p>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <div>
+                <h3 class="text-2xl font-bold mb-4 text-blue-600">Langkah Seterusnya:</h3>
+                <div class="space-y-2 text-left">
+                  ${content.nextSteps.map(step => `
+                    <p class="text-lg">${step}</p>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <button class="btn btn-primary text-lg px-8 py-3" onclick="restartLesson()">
+              Ulang Semula Pembelajaran
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Drag and Drop Functions
+    function setupDragAndDrop() {
+      const draggables = document.querySelectorAll('.draggable');
+      const dropZones = document.querySelectorAll('.drop-zone');
+
+      draggables.forEach(draggable => {
+        draggable.addEventListener('dragstart', handleDragStart);
+        draggable.addEventListener('dragend', handleDragEnd);
+      });
+
+      dropZones.forEach(zone => {
+        zone.addEventListener('dragover', handleDragOver);
+        zone.addEventListener('drop', handleDrop);
+        zone.addEventListener('dragenter', handleDragEnter);
+        zone.addEventListener('dragleave', handleDragLeave);
+      });
+    }
+
+    function setupDoNowDragAndDrop() {
+      const draggables = document.querySelectorAll('[id^="sentence-"]');
+      const dropZones = document.querySelectorAll('[data-order]');
+
+      draggables.forEach(draggable => {
+        draggable.addEventListener('dragstart', handleSortDragStart);
+        draggable.addEventListener('dragend', handleDragEnd);
+      });
+
+      dropZones.forEach(zone => {
+        zone.addEventListener('dragover', handleDragOver);
+        zone.addEventListener('drop', handleSortDrop);
+        zone.addEventListener('dragenter', handleDragEnter);
+        zone.addEventListener('dragleave', handleDragLeave);
+      });
+    }
+
+    function handleDragStart(e) {
+      draggedElement = e.target;
+      e.target.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/html', e.target.outerHTML);
+    }
+
+    function handleDragEnd(e) {
+      e.target.classList.remove('dragging');
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+
+    function handleDragEnter(e) {
+      e.preventDefault();
+      const dropZone = e.target.closest('.drop-zone');
+      if (dropZone) {
+        dropZone.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(e) {
+      const dropZone = e.target.closest('.drop-zone');
+      if (dropZone && !dropZone.contains(e.relatedTarget)) {
+        dropZone.classList.remove('drag-over');
+      }
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const dropZone = e.target.closest('.drop-zone');
+      if (dropZone) {
+        dropZone.classList.remove('drag-over');
+        
+        if (draggedElement) {
+          const category = dropZone.dataset.category;
+          const markerText = draggedElement.textContent.trim();
+          const originalCategory = draggedElement.dataset.category;
+          
+          // Add to category
+          if (!categorizedMarkers[category].find(m => m.text === markerText)) {
+            categorizedMarkers[category].push({
+              text: markerText,
+              originalCategory: originalCategory
+            });
+            
+            // Remove from original position
+            draggedElement.remove();
+            
+            // Update display
+            updateCategoryDisplay(category);
+          }
+        }
+      }
+    }
+
+    function handleSortDragStart(e) {
+      draggedElement = e.target;
+      e.target.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/html', e.target.outerHTML);
+    }
+
+    function handleSortDrop(e) {
+      e.preventDefault();
+      const dropZone = e.target.closest('.drop-zone');
+      if (dropZone && draggedElement) {
+        dropZone.classList.remove('drag-over');
+        
+        // Clear the drop zone first
+        dropZone.innerHTML = '';
+        
+        // Clone the dragged element
+        const clonedElement = draggedElement.cloneNode(true);
+        clonedElement.classList.remove('dragging');
+        clonedElement.draggable = false;
+        
+        // Add remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove-btn ml-2';
+        removeBtn.innerHTML = '×';
+        removeBtn.onclick = () => {
+          dropZone.innerHTML = `<span class="text-gray-500">${dropZone.dataset.order}. Letakkan ayat di sini</span>`;
+        };
+        
+        clonedElement.appendChild(removeBtn);
+        dropZone.appendChild(clonedElement);
+        
+        // Remove original element
+        draggedElement.remove();
+      }
+    }
+
+    function updateCategoryDisplay(category) {
+      const categoryDiv = document.getElementById(`category-${category}`);
+      if (!categoryDiv) return;
+      
+      const markers = categorizedMarkers[category];
+      
+      if (markers.length === 0) {
+        categoryDiv.innerHTML = '<span class="text-gray-500 text-sm">Seret penanda ke sini</span>';
+      } else {
+        categoryDiv.innerHTML = markers.map(marker => 
+          `<div class="marker-item">
+            <span>${marker.text}</span>
+            <button class="remove-btn" onclick="removeMarker('${category}', '${marker.text}')">×</button>
+          </div>`
+        ).join('');
+      }
+    }
+
+    function removeMarker(category, markerText) {
+      const markerIndex = categorizedMarkers[category].findIndex(m => m.text === markerText);
+      if (markerIndex > -1) {
+        const marker = categorizedMarkers[category][markerIndex];
+        categorizedMarkers[category].splice(markerIndex, 1);
+        
+        // Add back to original pool
+        const markersPool = document.getElementById('markers-pool');
+        const newMarkerDiv = document.createElement('div');
+        newMarkerDiv.className = 'sentence-box draggable cursor-move';
+        newMarkerDiv.draggable = true;
+        newMarkerDiv.dataset.category = marker.originalCategory;
+        newMarkerDiv.textContent = marker.text;
+        
+        // Add event listeners
+        newMarkerDiv.addEventListener('dragstart', handleDragStart);
+        newMarkerDiv.addEventListener('dragend', handleDragEnd);
+        
+        markersPool.appendChild(newMarkerDiv);
+        
+        // Update display
+        updateCategoryDisplay(category);
+      }
+    }
+
+    function checkCategorization() {
+      const slide = slides[currentSlide];
+      if (!slide || slide.type !== 'interactive-exercise') return;
+      
+      const expectedMarkers = slide.content.markers;
+      let correctCount = 0;
+      let totalCount = expectedMarkers.length;
+      
+      // Check each category
+      Object.keys(categorizedMarkers).forEach(category => {
+        categorizedMarkers[category].forEach(placedMarker => {
+          const expectedMarker = expectedMarkers.find(m => m.text === placedMarker.text);
+          if (expectedMarker && expectedMarker.category === category) {
+            correctCount++;
+          }
+        });
+      });
+      
+      const percentage = Math.round((correctCount / totalCount) * 100);
+      const resultDiv = document.getElementById('categorization-result');
+      
+      let message = '';
+      let bgColor = '';
+      if (percentage >= 90) {
+        message = 'Cemerlang! 🌟';
+        bgColor = 'bg-green-50 text-green-800';
+      } else if (percentage >= 70) {
+        message = 'Bagus! 👍';
+        bgColor = 'bg-blue-50 text-blue-800';
+      } else if (percentage >= 50) {
+        message = 'Boleh tahan. Cuba lagi! 💪';
+        bgColor = 'bg-yellow-50 text-yellow-800';
+      } else {
+        message = 'Perlu lebih latihan. 📚';
+        bgColor = 'bg-red-50 text-red-800';
+      }
+      
+      resultDiv.innerHTML = `
+        <div class="${bgColor} p-4 rounded-lg">
+          <h4 class="font-bold mb-2">Keputusan:</h4>
+          <p class="text-lg">${correctCount}/${totalCount} betul (${percentage}%)</p>
+          <p class="font-bold">${message}</p>
+        </div>
+      `;
+    }
+
+    function resetCategorization() {
+      // Clear all categories
+      Object.keys(categorizedMarkers).forEach(category => {
+        categorizedMarkers[category] = [];
+        updateCategoryDisplay(category);
+      });
+      
+      // Reset markers pool
+      const slide = slides[currentSlide];
+      if (slide && slide.type === 'interactive-exercise') {
+        const markersPool = document.getElementById('markers-pool');
+        markersPool.innerHTML = slide.content.markers.map((marker, index) => 
+          `<div class="sentence-box draggable cursor-move" draggable="true" data-category="${marker.category}" id="marker-${index}">
+            ${marker.text}
+          </div>`
+        ).join('');
+        
+        // Re-setup drag and drop
+        setTimeout(setupDragAndDrop, 100);
+      }
+      
+      // Clear result
+      const resultDiv = document.getElementById('categorization-result');
+      if (resultDiv) {
+        resultDiv.innerHTML = '';
+      }
+    }
+
+    // Interactive Functions
+    let foundMarkers = [];
+    let assessmentAnswers = {};
+    let assessmentScore = 0;
+
+    function checkSorting(sectionIndex) {
+      const section = slides[currentSlide].content.sections[sectionIndex];
+      const dropZones = document.querySelectorAll(`[data-section="${sectionIndex}"]`);
+      
+      let correctCount = 0;
+      let totalCount = section.sentences.length;
+      
+      dropZones.forEach(zone => {
+        const order = parseInt(zone.dataset.order);
+        const sentenceElement = zone.querySelector('[data-order]');
+        
+        if (sentenceElement) {
+          const expectedOrder = parseInt(sentenceElement.dataset.order);
+          if (order === expectedOrder) {
+            correctCount++;
+            zone.classList.add('correct-highlight');
+          } else {
+            zone.classList.add('wrong-highlight');
+          }
+        }
+      });
+      
+      const percentage = Math.round((correctCount / totalCount) * 100);
+      const resultDiv = document.getElementById(`sorting-result-${sectionIndex}`);
+      
+      let message = '';
+      let bgColor = '';
+      if (percentage >= 90) {
+        message = 'Cemerlang! 🌟';
+        bgColor = 'bg-green-50 text-green-800';
+      } else if (percentage >= 70) {
+        message = 'Bagus! 👍';
+        bgColor = 'bg-blue-50 text-blue-800';
+      } else {
+        message = 'Cuba lagi! 💪';
+        bgColor = 'bg-yellow-50 text-yellow-800';
+      }
+      
+      resultDiv.innerHTML = `
+        <div class="${bgColor} p-4 rounded-lg">
+          <h4 class="font-bold mb-2">Keputusan:</h4>
+          <p class="text-lg">${correctCount}/${totalCount} betul (${percentage}%)</p>
+          <p class="font-bold">${message}</p>
+        </div>
+      `;
+    }
+
+    function startDoNowTimer(seconds) {
+      doNowTimeLeft = seconds;
+      const button = document.getElementById('start-timer');
+      button.disabled = true;
+      button.textContent = 'Timer Berjalan...';
+      
+      doNowTimer = setInterval(() => {
+        doNowTimeLeft--;
+        const minutes = Math.floor(doNowTimeLeft / 60);
+        const secs = doNowTimeLeft % 60;
+        document.getElementById('timer-display').textContent = 
+          `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        
+        if (doNowTimeLeft <= 0) {
+          clearInterval(doNowTimer);
+          document.getElementById('timer-display').textContent = '00:00';
+          document.getElementById('timer-display').className += ' text-red-600 font-bold';
+          showToast('Masa tamat! Semak jawapan anda.', 'info');
+        }
+      }, 1000);
+    }
+
+    function selectFillAnswer(sectionIndex, questionIndex, answer) {
+      const slide = slides[currentSlide];
+      let question;
+      
+      if (slide.type === 'do-now') {
+        question = slide.content.questions[questionIndex];
+      } else {
+        const section = slide.content.sections[sectionIndex];
+        question = section.questions[questionIndex];
+      }
+      
+      const resultDiv = document.getElementById(`fill-result-${sectionIndex}-${questionIndex}`);
+      
+      const isCorrect = answer === question.answer;
+      resultDiv.innerHTML = `
+        <div class="mt-2 p-2 rounded ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+          ${isCorrect ? '✅ Betul!' : '❌ Salah. Jawapan: ' + question.answer}
+        </div>
+      `;
+    }
+
+    function showDoNowAnswers() {
+      const answersDiv = document.getElementById('answers-0');
+      const slide = slides[currentSlide];
+      
+      let content = '<div class="bg-blue-50 p-4 rounded-lg"><h4 class="font-bold mb-3">Jawapan:</h4>';
+      
+      slide.content.questions.forEach((q, index) => {
+        content += `<p class="mb-2"><strong>${index + 1}.</strong> ${q.answer}</p>`;
+      });
+      
+      content += '</div>';
+      answersDiv.innerHTML = content;
+      answersDiv.classList.remove('answer-hidden');
+      answersDiv.classList.add('answer-shown');
+    }
+
+    function setupSortingDragAndDrop() {
+      const draggables = document.querySelectorAll('#sentences-to-sort .draggable');
+      const dropZones = document.querySelectorAll('#sorted-sentences .drop-zone');
+
+      draggables.forEach(draggable => {
+        draggable.addEventListener('dragstart', handleSortDragStart);
+        draggable.addEventListener('dragend', handleDragEnd);
+      });
+
+      dropZones.forEach(zone => {
+        zone.addEventListener('dragover', handleDragOver);
+        zone.addEventListener('drop', handleSortDrop);
+        zone.addEventListener('dragenter', handleDragEnter);
+        zone.addEventListener('dragleave', handleDragLeave);
+      });
+    }
+
+    function checkSortingExercise() {
+      const slide = slides[currentSlide];
+      const sentences = slide.content.sentences;
+      const dropZones = document.querySelectorAll('#sorted-sentences .drop-zone');
+      
+      let correctCount = 0;
+      let totalCount = sentences.length;
+      
+      dropZones.forEach(zone => {
+        const order = parseInt(zone.dataset.order);
+        const sentenceElement = zone.querySelector('[data-order]');
+        
+        if (sentenceElement) {
+          const expectedOrder = parseInt(sentenceElement.dataset.order);
+          if (order === expectedOrder) {
+            correctCount++;
+            zone.classList.add('correct-highlight');
+          } else {
+            zone.classList.add('wrong-highlight');
+          }
+        }
+      });
+      
+      const percentage = Math.round((correctCount / totalCount) * 100);
+      const resultDiv = document.getElementById('sorting-result');
+      
+      let message = '';
+      let bgColor = '';
+      if (percentage >= 90) {
+        message = 'Cemerlang! 🌟';
+        bgColor = 'bg-green-50 text-green-800';
+      } else if (percentage >= 70) {
+        message = 'Bagus! 👍';
+        bgColor = 'bg-blue-50 text-blue-800';
+      } else {
+        message = 'Cuba lagi! 💪';
+        bgColor = 'bg-yellow-50 text-yellow-800';
+      }
+      
+      resultDiv.innerHTML = `
+        <div class="${bgColor} p-4 rounded-lg">
+          <h4 class="font-bold mb-2">Keputusan:</h4>
+          <p class="text-lg">${correctCount}/${totalCount} betul (${percentage}%)</p>
+          <p class="font-bold">${message}</p>
+        </div>
+      `;
+    }
+
+
+
+    function showErrorCorrection(passageIndex, wrongWord, correctWord, explanation) {
+      const feedbackDiv = document.getElementById(`error-corrections-${passageIndex}`);
+      
+      // Check if this error was already found
+      if (feedbackDiv.innerHTML.includes(wrongWord)) {
+        return;
+      }
+      
+      // Add the error feedback
+      const errorFeedback = `
+        <div class="bg-red-50 border border-red-200 p-4 rounded-lg mb-3">
+          <h5 class="font-bold text-red-800 mb-2">Kesilapan Ditemui!</h5>
+          <p class="mb-2"><strong>Salah:</strong> <span class="text-red-600">${wrongWord}</span></p>
+          <p class="mb-2"><strong>Betul:</strong> <span class="text-green-600">${correctWord}</span></p>
+          <p class="text-sm"><strong>Penjelasan:</strong> ${explanation}</p>
+        </div>
+      `;
+      
+      feedbackDiv.innerHTML += errorFeedback;
+      
+      // Mark the clicked word as found
+      const clickedElement = event.target;
+      clickedElement.style.backgroundColor = '#fef2f2';
+      clickedElement.style.color = '#dc2626';
+      clickedElement.style.textDecoration = 'line-through';
+      clickedElement.onclick = null; // Disable further clicks
+    }
+
+    function showAllCorrections(passageIndex) {
+      const slide = slides[currentSlide];
+      const passage = slide.content.passages[passageIndex];
+      const correctionsDiv = document.getElementById(`all-corrections-${passageIndex}`);
+      
+      let allCorrectionsHTML = '<div class="bg-blue-50 border border-blue-200 p-4 rounded-lg"><h4 class="font-bold mb-3 text-blue-800">Semua Pembetulan:</h4>';
+      
+      passage.errors.forEach((error, index) => {
+        allCorrectionsHTML += `
+          <div class="mb-3 pb-3 ${index < passage.errors.length - 1 ? 'border-b border-blue-200' : ''}">
+            <p class="mb-1"><strong>Kesilapan ${index + 1}:</strong></p>
+            <p class="mb-1"><strong>Salah:</strong> <span class="text-red-600">${error.position}</span></p>
+            <p class="mb-1"><strong>Betul:</strong> <span class="text-green-600">${error.correct}</span></p>
+            <p class="text-sm"><strong>Penjelasan:</strong> ${error.explanation}</p>
+          </div>
+        `;
+      });
+      
+      allCorrectionsHTML += '</div>';
+      correctionsDiv.innerHTML = allCorrectionsHTML;
+      correctionsDiv.classList.remove('answer-hidden');
+      correctionsDiv.classList.add('answer-shown');
+      
+      // Mark all error words in the passage
+      const passageElement = document.getElementById(`error-passage-${passageIndex}`);
+      passage.errors.forEach(error => {
+        const errorSpans = passageElement.querySelectorAll('.error-text');
+        errorSpans.forEach(span => {
+          if (span.textContent.replace(/[.,]/g, '') === error.position) {
+            span.style.backgroundColor = '#fef2f2';
+            span.style.color = '#dc2626';
+            span.style.textDecoration = 'line-through';
+            span.onclick = null;
+          }
+        });
+      });
+    }
+
+
+
+    function showAnswers(sectionIndex) {
+      const answersDiv = document.getElementById(`answers-${sectionIndex}`);
+      const section = slides[currentSlide].content.sections[sectionIndex];
+      
+      let content = '<div class="bg-blue-50 p-4 rounded-lg"><h4 class="font-bold mb-3">Jawapan:</h4>';
+      
+      if (sectionIndex === 0) {
+        section.questions.forEach((q, index) => {
+          content += `<p class="mb-2"><strong>${index + 1}.</strong> ${q.answer}</p>`;
+        });
+      } else if (sectionIndex === 1) {
+        content += '<p class="mb-2"><strong>Susunan yang betul:</strong></p>';
+        const sortedSentences = section.sentences.sort((a, b) => a.order - b.order);
+        sortedSentences.forEach((sentence, index) => {
+          content += `<p class="mb-1">${index + 1}. ${sentence.text} <span class="category-tag tag-${sentence.category}">${sentence.category}</span></p>`;
+        });
+      } else if (sectionIndex === 2) {
+        section.passages.forEach((passage, pIndex) => {
+          content += `<div class="mb-4"><strong>Petikan ${pIndex + 1}:</strong>`;
+          passage.errors.forEach(error => {
+            content += `<p class="text-sm">• "${error.wrong}" → "${error.correct}" (${error.explanation})</p>`;
+          });
+          content += '</div>';
+        });
+      }
+      
+      content += '</div>';
+      answersDiv.innerHTML = content;
+      answersDiv.classList.remove('answer-hidden');
+      answersDiv.classList.add('answer-shown');
+    }
+
+    function highlightMarker(markerText, category) {
+      // Check if marker already found
+      const existingIndex = foundMarkers.findIndex(m => m.text === markerText);
+      
+      if (existingIndex === -1) {
+        // Add new marker
+        foundMarkers.push({ text: markerText, category: category });
+        
+        // Highlight the clicked text
+        const analysisText = document.getElementById('analysis-text');
+        const spans = analysisText.querySelectorAll('span[data-marker]');
+        spans.forEach(span => {
+          if (span.dataset.marker === markerText) {
+            span.style.backgroundColor = '#fef3c7';
+            span.style.padding = '2px 4px';
+            span.style.borderRadius = '4px';
+            span.style.fontWeight = 'bold';
+          }
+        });
+        
+        updateFoundMarkers();
+        showToast(`Penanda "${markerText}" ditambah!`, 'success');
+      } else {
+        showToast(`Penanda "${markerText}" sudah dipilih`, 'info');
+      }
+    }
+
+    function updateFoundMarkers() {
+      const foundDiv = document.getElementById('found-markers');
+      if (foundMarkers.length === 0) {
+        foundDiv.innerHTML = '<p class="text-gray-500">Klik pada penanda wacana dalam teks untuk menambahkannya ke sini</p>';
+        return;
+      }
+      
+      foundDiv.innerHTML = foundMarkers.map(marker => 
+        `<span class="category-tag tag-${marker.category}">${marker.text}</span>`
+      ).join(' ');
+      
+      // Update category sections
+      ['urutan', 'sebab', 'bandingan', 'penekanan', 'kesimpulan'].forEach(category => {
+        const categoryDiv = document.getElementById(`category-markers-${category}`);
+        const categoryMarkers = foundMarkers.filter(m => m.category === category);
+        
+        if (categoryMarkers.length > 0) {
+          categoryDiv.innerHTML = categoryMarkers.map(m => 
+            `<span class="category-tag tag-${category}">${m.text}</span>`
+          ).join(' ');
+        } else {
+          categoryDiv.innerHTML = '<span class="text-gray-500 text-sm">Penanda akan muncul di sini</span>';
+        }
+      });
+    }
+
+    function checkAnalysis() {
+      const expected = slides[currentSlide].content.expectedMarkers;
+      const found = foundMarkers;
+      
+      const resultDiv = document.getElementById('analysis-result');
+      const correctCount = found.filter(f => expected.find(e => e.text === f.text && e.category === f.category)).length;
+      const totalExpected = expected.length;
+      
+      const percentage = Math.round((correctCount / totalExpected) * 100);
+      
+      resultDiv.innerHTML = `
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h4 class="font-bold mb-2">Keputusan Analisis:</h4>
+          <p>Anda berjaya mengenal pasti ${correctCount} daripada ${totalExpected} penanda wacana (${percentage}%)</p>
+          ${percentage >= 80 ? '<p class="text-green-600 font-bold">Cemerlang! 🎉</p>' : 
+            percentage >= 60 ? '<p class="text-yellow-600 font-bold">Baik! Cuba lagi untuk lebih baik.</p>' :
+            '<p class="text-red-600 font-bold">Perlu lebih latihan. Lihat jawapan untuk belajar.</p>'}
+        </div>
+      `;
+    }
+
+    function showAnalysisAnswers() {
+      const expected = slides[currentSlide].content.expectedMarkers;
+      const resultDiv = document.getElementById('analysis-result');
+      
+      let content = '<div class="bg-green-50 p-4 rounded-lg"><h4 class="font-bold mb-3">Semua Penanda Wacana dalam Teks:</h4>';
+      
+      const categories = ['urutan', 'sebab', 'bandingan', 'penekanan', 'kesimpulan'];
+      categories.forEach(category => {
+        const categoryMarkers = expected.filter(m => m.category === category);
+        if (categoryMarkers.length > 0) {
+          content += `<div class="mb-3">
+            <h5 class="font-bold capitalize">${category === 'urutan' ? 'Penanda Urutan' : 
+              category === 'sebab' ? 'Penanda Sebab-Akibat' :
+              category === 'bandingan' ? 'Penanda Perbandingan' :
+              category === 'penekanan' ? 'Penanda Penekanan' : 'Penanda Kesimpulan'}:</h5>
+            ${categoryMarkers.map(m => `<span class="category-tag tag-${category}">${m.text}</span>`).join(' ')}
+          </div>`;
+        }
+      });
+      
+      content += '</div>';
+      resultDiv.innerHTML = content;
+    }
+
+
+
+    function selectTopic(topicIndex) {
+      document.getElementById('writing-area').classList.remove('hidden');
+      const topic = slides[currentSlide].content.topics[topicIndex];
+      
+      // Store selected topic
+      userAnswers.selectedTopic = topicIndex;
+      
+      // Update word count
+      const textarea = document.getElementById('essay-text');
+      textarea.addEventListener('input', updateWordCount);
+      
+      // Restore saved essay if exists
+      if (userProgress.essays[currentSlide]) {
+        const savedEssay = userProgress.essays[currentSlide];
+        textarea.value = savedEssay.text;
+        updateWordCount();
+        showToast(`Topik dipilih: ${topic.title}. Karangan tersimpan dipulihkan.`, 'success');
+      } else {
+        showToast(`Topik dipilih: ${topic.title}`, 'success');
+      }
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('essay-text').value;
+      const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+      document.getElementById('word-count').textContent = `Bilangan perkataan: ${wordCount}`;
+      
+      // Auto-save essay draft
+      if (text.trim() !== '') {
+        userProgress.essays[currentSlide] = {
+          text: text,
+          wordCount: wordCount,
+          topic: userAnswers.selectedTopic,
+          timestamp: new Date().toISOString(),
+          isDraft: true
+        };
+        saveUserProgress();
+      }
+    }
+
+    function analyzeEssay() {
+      const text = document.getElementById('essay-text').value;
+      const analysisDiv = document.getElementById('essay-analysis');
+      
+      if (text.trim() === '') {
+        showToast('Sila tulis karangan terlebih dahulu', 'error');
+        return;
+      }
+      
+      // Simple analysis - count discourse markers
+      const markers = {
+        urutan: ['pertama', 'kedua', 'ketiga', 'seterusnya', 'kemudian', 'akhirnya', 'akhir sekali'],
+        sebab: ['oleh itu', 'kerana', 'disebabkan', 'akibatnya', 'justeru', 'maka'],
+        bandingan: ['sebaliknya', 'walau bagaimanapun', 'namun', 'tetapi', 'manakala'],
+        penekanan: ['malah', 'selain itu', 'tambahan pula', 'lebih-lebih lagi'],
+        kesimpulan: ['kesimpulannya', 'ringkasnya', 'pendek kata', 'akhir kata']
+      };
+      
+      const found = {};
+      let totalMarkers = 0;
+      Object.keys(markers).forEach(category => {
+        found[category] = markers[category].filter(marker => 
+          text.toLowerCase().includes(marker.toLowerCase())
+        );
+        totalMarkers += found[category].length;
+      });
+      
+      // Calculate grade based on markers found
+      let grade = 'D';
+      let percentage = 0;
+      if (totalMarkers >= 8) {
+        grade = 'A';
+        percentage = 90;
+      } else if (totalMarkers >= 6) {
+        grade = 'B';
+        percentage = 80;
+      } else if (totalMarkers >= 4) {
+        grade = 'C';
+        percentage = 70;
+      } else {
+        grade = 'D';
+        percentage = 60;
+      }
+      
+      let analysisHTML = '<div class="bg-blue-50 p-4 rounded-lg"><h4 class="font-bold mb-3">Analisis Penanda Wacana:</h4>';
+      
+      // Add grade display
+      analysisHTML += `
+        <div class="bg-white p-4 rounded-lg mb-4 text-center">
+          <div class="text-2xl font-bold text-blue-600">${percentage}/100</div>
+          <div class="text-xl font-bold text-purple-600">Gred: ${grade}</div>
+          <div class="text-sm text-gray-600">Jumlah penanda ditemui: ${totalMarkers}</div>
+        </div>
+      `;
+      
+      Object.keys(found).forEach(category => {
+        const categoryName = category === 'urutan' ? 'Penanda Urutan' : 
+          category === 'sebab' ? 'Penanda Sebab-Akibat' :
+          category === 'bandingan' ? 'Penanda Perbandingan' :
+          category === 'penekanan' ? 'Penanda Penekanan' : 'Penanda Kesimpulan';
+        
+        analysisHTML += `<div class="mb-2">
+          <strong>${categoryName}:</strong> 
+          ${found[category].length > 0 ? 
+            found[category].map(m => `<span class="category-tag tag-${category}">${m}</span>`).join(' ') :
+            '<span class="text-gray-500">Tiada</span>'
+          }
+        </div>`;
+      });
+      
+      analysisHTML += '</div>';
+      
+      // Add encouraging comment based on grade
+      let comment = '';
+      if (grade === 'A') {
+        comment = '🌟 Tahniah! Karangan anda menunjukkan penguasaan penanda wacana yang cemerlang. Teruskan usaha yang baik ini!';
+      } else if (grade === 'B') {
+        comment = '👏 Bagus! Anda sudah memahami konsep asas penanda wacana. Dengan sedikit latihan lagi, anda pasti akan mencapai tahap yang lebih tinggi.';
+      } else if (grade === 'C') {
+        comment = '💪 Usaha yang baik! Anda berada di landasan yang betul. Cuba fokus pada penggunaan penanda wacana yang lebih pelbagai dalam penulisan seterusnya.';
+      } else {
+        comment = '📚 Jangan berputus asa! Setiap penulis yang hebat pernah bermula dari sini. Teruskan berlatih dan anda pasti akan melihat kemajuan.';
+      }
+      
+      // Add the comment
+      analysisHTML += `
+        <div class="mt-4 bg-gradient-to-r from-purple-100 to-pink-100 p-4 rounded-lg border-l-4 border-purple-500">
+          <h5 class="font-bold text-purple-700 mb-2">💬 Komen Guru:</h5>
+          <p class="text-purple-800 italic">${comment}</p>
+        </div>
+      `;
+      
+      analysisDiv.innerHTML = analysisHTML;
+    }
+
+    async function submitEssay() {
+      const text = document.getElementById('essay-text').value;
+      const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+      
+      if (wordCount < 150) {
+        showToast('Karangan perlu sekurang-kurangnya 150 perkataan', 'error');
+        return;
+      }
+      
+      if (wordCount > 200) {
+        showToast('Karangan tidak boleh melebihi 200 perkataan', 'error');
+        return;
+      }
+      
+      // Save essay to progress
+      userProgress.essays[currentSlide] = {
+        text: text,
+        wordCount: wordCount,
+        topic: userAnswers.selectedTopic,
+        timestamp: new Date().toISOString()
+      };
+      
+      // Save progress immediately
+      saveUserProgress();
+      
+      showToast('Karangan disimpan! Menganalisis dengan AI...', 'success');
+      
+      // Analyze with AI
+      await analyzeEssayWithAI(text);
+    }
+
+    async function analyzeEssayWithAI(essayText) {
+      const analysisDiv = document.getElementById('essay-analysis');
+      
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyCcYYHdsZZXnb_fweeG6QHGF4hzO0n4lSI`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `Analisis karangan Bahasa Melayu ini untuk penggunaan penanda wacana. Berikan feedback dalam format JSON dengan struktur berikut:
+                {
+                  "markah": "markah daripada 100",
+                  "penanda_ditemui": {
+                    "urutan": ["senarai penanda urutan yang ditemui"],
+                    "sebab": ["senarai penanda sebab-akibat"],
+                    "bandingan": ["senarai penanda perbandingan"],
+                    "penekanan": ["senarai penanda penekanan"],
+                    "kesimpulan": ["senarai penanda kesimpulan"]
+                  },
+                  "kekuatan": ["senarai kekuatan karangan"],
+                  "kelemahan": ["senarai kelemahan"],
+                  "cadangan": ["senarai cadangan penambahbaikan"],
+                  "gred": "A/B/C/D"
+                }
+
+                Karangan untuk dianalisis:
+                "${essayText}"`
+              }]
+            }]
+          })
+        });
+
+        const data = await response.json();
+        
+        if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+          const aiResponse = data.candidates[0].content.parts[0].text;
+          
+          try {
+            // Extract JSON from response
+            const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+              const analysis = JSON.parse(jsonMatch[0]);
+              displayAIAnalysis(analysis);
+            } else {
+              // Fallback to simple analysis
+              analyzeEssay();
+            }
+          } catch (parseError) {
+            console.error('Error parsing AI response:', parseError);
+            analyzeEssay();
+          }
+        } else {
+          analyzeEssay();
+        }
+      } catch (error) {
+        console.error('Error calling AI API:', error);
+        showToast('Ralat AI. Menggunakan analisis asas...', 'error');
+        analyzeEssay();
+      }
+    }
+
+    function displayAIAnalysis(analysis) {
+      const analysisDiv = document.getElementById('essay-analysis');
+      
+      // Save analysis results
+      userProgress.analysisResults[currentSlide] = {
+        analysis: analysis,
+        timestamp: new Date().toISOString()
+      };
+      saveUserProgress();
+      
+      let analysisHTML = `
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border">
+          <h4 class="font-bold mb-4 text-blue-800 text-xl">🤖 Analisis AI Penanda Wacana</h4>
+          
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white p-4 rounded-lg">
+              <h5 class="font-bold mb-3 text-green-600">📊 Markah & Gred</h5>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-blue-600">${analysis.markah}/100</div>
+                <div class="text-xl font-bold text-purple-600">Gred: ${analysis.gred}</div>
+              </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg">
+              <h5 class="font-bold mb-3 text-blue-600">📝 Penanda Wacana Ditemui</h5>
+              <div class="space-y-2 text-sm">
+      `;
+      
+      Object.keys(analysis.penanda_ditemui).forEach(category => {
+        const categoryName = category === 'urutan' ? 'Urutan' : 
+          category === 'sebab' ? 'Sebab-Akibat' :
+          category === 'bandingan' ? 'Perbandingan' :
+          category === 'penekanan' ? 'Penekanan' : 'Kesimpulan';
+        
+        const markers = analysis.penanda_ditemui[category];
+        analysisHTML += `
+          <div>
+            <strong>${categoryName}:</strong> 
+            ${markers.length > 0 ? 
+              markers.map(m => `<span class="category-tag tag-${category}">${m}</span>`).join(' ') :
+              '<span class="text-gray-500">Tiada</span>'
+            }
+          </div>
+        `;
+      });
+      
+      analysisHTML += `
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-green-50 p-4 rounded-lg">
+              <h5 class="font-bold mb-2 text-green-600">✅ Kekuatan</h5>
+              <ul class="text-sm space-y-1">
+                ${analysis.kekuatan.map(k => `<li>• ${k}</li>`).join('')}
+              </ul>
+            </div>
+            
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h5 class="font-bold mb-2 text-red-600">⚠️ Kelemahan</h5>
+              <ul class="text-sm space-y-1">
+                ${analysis.kelemahan.map(k => `<li>• ${k}</li>`).join('')}
+              </ul>
+            </div>
+            
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h5 class="font-bold mb-2 text-blue-600">💡 Cadangan</h5>
+              <ul class="text-sm space-y-1">
+                ${analysis.cadangan.map(c => `<li>• ${c}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      analysisDiv.innerHTML = analysisHTML;
+      
+      // Add encouraging comment based on grade
+      let comment = '';
+      const grade = analysis.gred;
+      if (grade === 'A') {
+        comment = '🌟 Tahniah! Karangan anda menunjukkan penguasaan penanda wacana yang cemerlang. Teruskan usaha yang baik ini!';
+      } else if (grade === 'B') {
+        comment = '👏 Bagus! Anda sudah memahami konsep asas penanda wacana. Dengan sedikit latihan lagi, anda pasti akan mencapai tahap yang lebih tinggi.';
+      } else if (grade === 'C') {
+        comment = '💪 Usaha yang baik! Anda berada di landasan yang betul. Cuba fokus pada penggunaan penanda wacana yang lebih pelbagai dalam penulisan seterusnya.';
+      } else {
+        comment = '📚 Jangan berputus asa! Setiap penulis yang hebat pernah bermula dari sini. Teruskan berlatih dan anda pasti akan melihat kemajuan.';
+      }
+      
+      // Add the comment to the analysis
+      analysisDiv.innerHTML += `
+        <div class="mt-4 bg-gradient-to-r from-purple-100 to-pink-100 p-4 rounded-lg border-l-4 border-purple-500">
+          <h5 class="font-bold text-purple-700 mb-2">💬 Komen Guru AI:</h5>
+          <p class="text-purple-800 italic">${comment}</p>
+        </div>
+      `;
+      
+      showToast('Analisis AI selesai! 🎉', 'success');
+    }
+
+    function selectAssessmentAnswer(questionIndex, selectedOption, correctOption) {
+      assessmentAnswers[questionIndex] = selectedOption;
+      const feedbackDiv = document.getElementById(`assessment-feedback-${questionIndex}`);
+      const question = slides[currentSlide].content.questions[questionIndex];
+      
+      const isCorrect = selectedOption === correctOption;
+      feedbackDiv.innerHTML = `
+        <div class="p-3 rounded-lg ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+          ${isCorrect ? '✅ Betul!' : '❌ Salah.'} ${question.explanation}
+        </div>
+      `;
+      
+      // Disable other options
+      const buttons = feedbackDiv.parentElement.querySelectorAll('button');
+      buttons.forEach(btn => btn.disabled = true);
+      
+      // Save progress
+      userProgress.answers[`${currentSlide}-${questionIndex}`] = {
+        selected: selectedOption,
+        correct: correctOption,
+        isCorrect: isCorrect
+      };
+      saveUserProgress();
+    }
+
+    function checkFillBlankAnswer(questionIndex, correctAnswer, alternatives) {
+      const input = document.getElementById(`assessment-input-${questionIndex}`);
+      const userAnswer = input.value.trim().toLowerCase();
+      const correct = correctAnswer.toLowerCase();
+      const alts = alternatives.map(alt => alt.toLowerCase());
+      
+      const isCorrect = userAnswer === correct || alts.includes(userAnswer);
+      assessmentAnswers[questionIndex] = isCorrect;
+      
+      const feedbackDiv = document.getElementById(`assessment-feedback-${questionIndex}`);
+      const question = slides[currentSlide].content.questions[questionIndex];
+      
+      feedbackDiv.innerHTML = `
+        <div class="p-3 rounded-lg ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+          ${isCorrect ? '✅ Betul!' : `❌ Salah. Jawapan yang diterima: ${correctAnswer}${alternatives.length > 0 ? ', ' + alternatives.join(', ') : ''}`}
+          <br>${question.explanation}
+        </div>
+      `;
+      
+      input.disabled = true;
+      
+      // Save progress
+      userProgress.answers[`${currentSlide}-${questionIndex}`] = {
+        userAnswer: input.value.trim(),
+        correct: correctAnswer,
+        isCorrect: isCorrect
+      };
+      saveUserProgress();
+    }
+
+    function checkErrorCorrection(questionIndex, correctCorrection) {
+      const input = document.getElementById(`assessment-correction-${questionIndex}`);
+      const userAnswer = input.value.trim();
+      const correct = correctCorrection;
+      
+      // Check for multiple acceptable answers
+      const acceptableAnswers = [correct, 'Walau bagaimanapun', 'walau bagaimanapun', 'Namun', 'namun', 'Tetapi', 'tetapi'];
+      const isCorrect = acceptableAnswers.some(answer => 
+        userAnswer.toLowerCase() === answer.toLowerCase()
+      );
+      
+      assessmentAnswers[questionIndex] = isCorrect;
+      
+      const feedbackDiv = document.getElementById(`assessment-feedback-${questionIndex}`);
+      const question = slides[currentSlide].content.questions[questionIndex];
+      
+      feedbackDiv.innerHTML = `
+        <div class="p-3 rounded-lg ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+          ${isCorrect ? '✅ Betul!' : `❌ Salah. Jawapan yang diterima: ${correctCorrection}, Walau bagaimanapun, Namun, atau Tetapi`}
+          <br>${question.explanation}
+        </div>
+      `;
+      
+      input.disabled = true;
+      
+      // Save the answer
+      saveUserProgress();
+    }
+
+    function calculateAssessmentScore() {
+      const totalQuestions = slides[currentSlide].content.questions.length;
+      const correctAnswers = Object.values(assessmentAnswers).filter(answer => answer === true || answer === 1 || answer === 0).length;
+      const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+      
+      const scoreDiv = document.getElementById('final-score');
+      let grade = '';
+      let message = '';
+      
+      if (percentage >= 90) {
+        grade = 'A+';
+        message = 'Cemerlang! Anda menguasai penanda wacana dengan sangat baik! 🌟';
+      } else if (percentage >= 80) {
+        grade = 'A';
+        message = 'Sangat baik! Anda memahami konsep penanda wacana dengan baik. 👏';
+      } else if (percentage >= 70) {
+        grade = 'B';
+        message = 'Baik! Masih ada ruang untuk penambahbaikan. 👍';
+      } else if (percentage >= 60) {
+        grade = 'C';
+        message = 'Sederhana. Perlu lebih banyak latihan. 📚';
+      } else {
+        grade = 'D';
+        message = 'Perlu banyak latihan lagi. Jangan berputus asa! 💪';
+      }
+      
+      scoreDiv.innerHTML = `
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-lg">
+          <h3 class="text-2xl font-bold mb-2">Markah Akhir</h3>
+          <div class="text-4xl font-bold mb-2">${percentage}% (${grade})</div>
+          <p class="text-lg">${correctAnswers}/${totalQuestions} soalan betul</p>
+          <p class="mt-2">${message}</p>
+        </div>
+      `;
+    }
+
+    // Utility Functions
+    function showToast(message, type = 'info') {
+      // Simple toast implementation
+      const toast = document.createElement('div');
+      toast.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 ${
+        type === 'success' ? 'bg-green-600' : 
+        type === 'error' ? 'bg-red-600' : 'bg-blue-600'
+      }`;
+      toast.textContent = message;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    function updateProgress() {
+      const progress = ((currentSlide + 1) / slides.length) * 100;
+      document.getElementById('progress-fill').style.width = `${progress}%`;
+    }
+
+    function updateNavigation() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slide-counter');
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+
+      counter.textContent = `Slaid ${currentSlide + 1} / ${slides.length}`;
+
+      if (currentSlide === slides.length - 1) {
+        nextBtn.textContent = 'Tamat';
+      } else {
+        nextBtn.textContent = 'Seterusnya →';
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+        updateNavigation();
+        saveUserProgress();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+        updateNavigation();
+      }
+    }
+
+    function showDetailedProgress() {
+      const detailDiv = document.getElementById('detailed-progress');
+      
+      if (detailDiv.classList.contains('hidden')) {
+        let progressHTML = '<div class="bg-white p-6 rounded-lg text-left">';
+        
+        // Show completed exercises
+        if (userProgress.completedSlides.length > 0) {
+          progressHTML += '<h4 class="font-bold mb-3 text-blue-600">✅ Latihan yang Telah Selesai:</h4>';
+          progressHTML += '<div class="grid md:grid-cols-2 gap-2 mb-4">';
+          userProgress.completedSlides.forEach(slideIndex => {
+            const slide = slides[slideIndex];
+            if (slide) {
+              progressHTML += `<div class="bg-green-50 p-2 rounded text-sm">Slide ${slideIndex + 1}: ${slide.content.title || slide.type}</div>`;
+            }
+          });
+          progressHTML += '</div>';
+        }
+        
+        // Show essays
+        if (Object.keys(userProgress.essays).length > 0) {
+          progressHTML += '<h4 class="font-bold mb-3 text-green-600">📝 Karangan yang Ditulis:</h4>';
+          Object.entries(userProgress.essays).forEach(([slideIndex, essay]) => {
+            const date = new Date(essay.timestamp).toLocaleDateString('ms-MY');
+            progressHTML += `
+              <div class="bg-blue-50 p-3 rounded mb-2">
+                <div class="font-bold">Slide ${parseInt(slideIndex) + 1} - ${date}</div>
+                <div class="text-sm text-gray-600">${essay.wordCount} perkataan</div>
+                <div class="text-sm mt-2 max-h-20 overflow-hidden">${essay.text.substring(0, 100)}...</div>
+                <button class="btn btn-ghost text-xs mt-2" onclick="showFullEssay(${slideIndex})">Lihat Penuh</button>
+              </div>
+            `;
+          });
+        }
+        
+        // Show analysis results
+        if (Object.keys(userProgress.analysisResults).length > 0) {
+          progressHTML += '<h4 class="font-bold mb-3 text-purple-600">🤖 Keputusan Analisis AI:</h4>';
+          Object.entries(userProgress.analysisResults).forEach(([slideIndex, result]) => {
+            const date = new Date(result.timestamp).toLocaleDateString('ms-MY');
+            const analysis = result.analysis;
+            progressHTML += `
+              <div class="bg-purple-50 p-3 rounded mb-2">
+                <div class="font-bold">Slide ${parseInt(slideIndex) + 1} - ${date}</div>
+                <div class="text-sm">Markah: ${analysis.markah}/100 (Gred ${analysis.gred})</div>
+              </div>
+            `;
+          });
+        }
+        
+        progressHTML += '</div>';
+        detailDiv.innerHTML = progressHTML;
+        detailDiv.classList.remove('hidden');
+      } else {
+        detailDiv.classList.add('hidden');
+      }
+    }
+
+    function showFullEssay(slideIndex) {
+      const essay = userProgress.essays[slideIndex];
+      if (essay) {
+        const modal = document.createElement('div');
+        modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+        modal.innerHTML = `
+          <div class="bg-white rounded-lg p-6 max-w-2xl w-full max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-xl font-bold">Karangan - Slide ${parseInt(slideIndex) + 1}</h3>
+              <button class="text-gray-500 hover:text-gray-700 text-2xl" onclick="this.parentElement.parentElement.parentElement.remove()">&times;</button>
+            </div>
+            <div class="text-sm text-gray-600 mb-4">
+              Tarikh: ${new Date(essay.timestamp).toLocaleDateString('ms-MY')} | 
+              Bilangan perkataan: ${essay.wordCount}
+            </div>
+            <div class="text-gray-800 leading-relaxed whitespace-pre-wrap">${essay.text}</div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+    }
+
+    function restartLesson() {
+      if (confirm('Adakah anda pasti mahu memulakan semula? Semua kemajuan akan dipadam.')) {
+        currentSlide = 0;
+        userAnswers = {};
+        assessmentAnswers = {};
+        foundMarkers = [];
+        userProgress = {
+          currentSlide: 0,
+          completedSlides: [],
+          answers: {},
+          essays: {},
+          analysisResults: {},
+          lastAccessed: new Date().toISOString()
+        };
+        
+        // Clear localStorage
+        try {
+          localStorage.removeItem('penandaWacanaProgress');
+        } catch (error) {
+          console.log('Cannot clear localStorage:', error);
+        }
+        
+        renderSlide();
+        updateNavigation();
+        showToast('Pembelajaran dimulakan semula', 'info');
+      }
+    }
+
+    function setupEventListeners() {
+      document.getElementById('nextBtn').addEventListener('click', nextSlide);
+      document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') {
+          return;
+        }
+        
+        switch(e.key) {
+          case 'ArrowRight':
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+            prevSlide();
+            break;
+          case 'f':
+          case 'F':
+            toggleFullscreen();
+            break;
+        }
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          showToast('Tidak dapat masuk skrin penuh', 'error');
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'995a694620ae4748',t:'MTc2MTY1NDI3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
